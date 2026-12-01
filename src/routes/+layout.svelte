@@ -5,49 +5,55 @@
 	// Importing the global css
 	import '../global.css';
 
-	import { spring } from 'svelte/motion';
-
 	import { onMount } from 'svelte';
 
+	// Yellow cursor blob. It ignores the pointer (pointer-events: none), so
+	// links, hovers and text selection work normally underneath it.
+	let x = -50,
+		y = -50,
+		r = 10;
 
+	onMount(() => {
+		let tx = -50,
+			ty = -50,
+			vx = 0,
+			vy = 0,
+			tr = 10,
+			frame;
+		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const move = (e) => {
+			tx = e.clientX;
+			ty = e.clientY;
+		};
+		const down = () => (tr = 30);
+		const up = () => (tr = 10);
+		addEventListener('mousemove', move);
+		addEventListener('mousedown', down);
+		addEventListener('mouseup', up);
 
-let coords = spring(
-	{ x: 50, y: 50 },
-	{
-		stiffness: 0.1,
-		damping: 0.25
-	}
-);
+		const loop = () => {
+			if (reduce) {
+				x = tx;
+				y = ty;
+				r = tr;
+			} else {
+				vx = (vx + (tx - x) * 0.1) * 0.75;
+				vy = (vy + (ty - y) * 0.1) * 0.75;
+				x += vx;
+				y += vy;
+				r += (tr - r) * 0.2;
+			}
+			frame = requestAnimationFrame(loop);
+		};
+		loop();
 
-let size = spring(10);
-
-onMount(() => {
-        const svg = document.querySelector('svg');
-        svg.addEventListener('click', function(e) {
-            clickThroughElement(e.clientX, e.clientY);
-        });
-    });
-
-	function clickThroughElement(x, y) {
-    // Temporarily disable pointer events on the SVG
-    const svg = document.querySelector('svg');
-    svg.style.pointerEvents = 'none';
-
-    // Find the element at the specified coordinates
-    const elemBelow = document.elementFromPoint(x, y);
-
-    // Re-enable pointer events on the SVG
-    svg.style.pointerEvents = 'auto';
-
-    // Dispatch a click event to the element below
-    if (elemBelow) {
-        elemBelow.click();
-    }
-}
-
-
-
-
+		return () => {
+			cancelAnimationFrame(frame);
+			removeEventListener('mousemove', move);
+			removeEventListener('mousedown', down);
+			removeEventListener('mouseup', up);
+		};
+	});
 </script>
 
 <svelte:head>
@@ -74,36 +80,28 @@ onMount(() => {
 
 
 
-<!-- svelte-ignore a11y-no-static-element-interactions -->
-<svg
-	on:mousemove={(e) => coords.set({ x: e.clientX, y: e.clientY })}
-	on:mousedown={() => size.set(30)}
-	on:mouseup={() => size.set(10)}
->
-	<circle cx={$coords.x} cy={$coords.y} r={$size} />
+<svg class="blob" aria-hidden="true">
+	<circle cx={x} cy={y} r={r} />
 </svg>
 
 <style>
-	
-	svg {
-	position: fixed;
-    z-index: 1000;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-}
+	.blob {
+		position: fixed;
+		z-index: 1000;
+		top: 0;
+		left: 0;
+		width: 100vw;
+		height: 100vh;
+		pointer-events: none;
+	}
 	circle {
 		fill: #f2b705;
 		mix-blend-mode: multiply;
 	}
-	    /* Hide cursor on small screens */
-		@media (max-width: 768px) {
-        svg {
-            display: none;
-        }
-    }
-
- 
-
+	/* Hide the blob on small screens and touch devices */
+	@media (max-width: 768px), (hover: none) {
+		.blob {
+			display: none;
+		}
+	}
 </style>

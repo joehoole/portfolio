@@ -11,18 +11,13 @@
 	margin: 0;
 	padding: 0;
 }
-html, * {
-    cursor: none !important;
-  }
-  a:hover {
-    cursor: none;
-  }
-
-  /* Override cursor settings for small pc screens */
-@media (max-width: 768px) {
-    html, *, a:hover {
-        cursor: auto !important;
-    }
+/* Hide the system cursor only where there is a mouse or trackpad,
+   and only above 768px where the yellow blob is shown */
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+	html,
+	* {
+		cursor: none !important;
+	}
 }
 
 body {
