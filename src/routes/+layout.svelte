@@ -67,7 +67,9 @@ onMount(() => {
 
 
 
-<slot />
+<main id="content">
+	<slot />
+</main>
 
 
 

@@ -1,63 +1,82 @@
 <script>
+	import { fly } from 'svelte/transition';
+
 	const postsModules = import.meta.glob('../../posts/*.md', { eager: true });
 
-	const posts = Object.values(postsModules);
-
-	import {fly} from 'svelte/transition';
+	// Newest first; ongoing work (sort: '9999') stays at the top
+	const posts = Object.values(postsModules).sort((a, b) =>
+		String(b.metadata.sort ?? '').localeCompare(String(a.metadata.sort ?? ''))
+	);
 </script>
 
+<div transition:fly={{ y: 100, duration: 500 }}>
+	<h1>Projects</h1>
 
-
-<div id="container"transition:fly={{ y: 100, duration: 500 }}>
-
-	
-
-	<div class="about">
-		<h1>
-			Under Construction
-		</h1>
-		<p>
-			Still getting a lot of this put together. If you're interested in knowing more <a href="/about">about me tap here</a>
-		</p>
-	</div>
-	<section>
-		<h2>Menu</h2>
-		<hr />
-		<!-- Looping through the list of posts with svelte's {#each} syntax ref: https://svelte.dev/tutorial/each-blocks -->
-		<div class="posts">
-			{#each posts as post}
-				<a href={post.metadata.slug}>
-					<div class="grid grid-cols-3">
-						<h3>
-							{post.metadata.title}
-						</h3>
-						<h3>
-							{post.metadata.type}
-						</h3>
-						<h3>{post.metadata.date}</h3>
-					</div>
+	<ul class="rows">
+		{#each posts as post}
+			<li>
+				<a href={'/' + encodeURI(post.metadata.slug)}>
+					<span class="t">{post.metadata.title}</span>
+					<span class="k">{post.metadata.type}</span>
+					<span class="d">{post.metadata.date}</span>
 				</a>
-			{/each}
-		</div>
-	</section>
+			</li>
+		{/each}
+	</ul>
 </div>
 
-<!-- All the styling within .svelte files is scoped. Meaning any CSS in this file doesn't effect rest of the files -->
 <style>
-	.posts {
-		display: flex;
-		flex-direction: column;
-		gap: 2em;
+	.rows {
+		list-style: none;
+		margin: 0 0 0 10%;
+		max-width: 52rem;
+		border-top: 1px solid #e3cfa9;
 	}
-	.post {
-		display: flex;
-		justify-content: space-between;
-		gap: 2em;
-		align-items: center;
+	.rows li {
+		margin: 0;
 	}
-	#container {
-		display: flex;
-		flex-direction: column;
-		gap: 3em;
+	.rows a {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 9rem 9rem;
+		gap: 1rem;
+		align-items: baseline;
+		padding: 0.9rem 0.5rem;
+		margin: 0;
+		border-bottom: 1px solid #e3cfa9;
+		text-decoration: none;
+	}
+	.rows a:hover {
+		background: #f2e2c4;
+	}
+	.rows span {
+		margin: 0;
+	}
+	.t {
+		color: #0477bf;
+		font-weight: 500;
+		font-size: 1.0625rem;
+	}
+	.k,
+	.d {
+		font-family: 'Inter', sans-serif;
+		font-size: 0.875rem;
+		color: #6b5e4c;
+	}
+	.d {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	@media (max-width: 768px) {
+		.rows {
+			margin-left: 0;
+		}
+		.rows a {
+			grid-template-columns: minmax(0, 1fr) auto;
+			padding: 0.8rem 0.25rem;
+		}
+		.k {
+			display: none;
+		}
 	}
 </style>

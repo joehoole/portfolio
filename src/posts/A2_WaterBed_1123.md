@@ -1,6 +1,7 @@
 ---
 title: Water Bed
-date: 20-04-2023
+date: Apr 2023
+sort: '2023-04'
 slug: WaterBed_1123
 type: Project
 ---

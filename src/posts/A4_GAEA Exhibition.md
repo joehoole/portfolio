@@ -1,6 +1,7 @@
 ---
 title: GAEA Exhibition
-date: 06-11-2021
+date: Nov 2021
+sort: '2021-11'
 slug: GAEA Exhibition
 type: Commission
 ---
@@ -9,11 +10,11 @@ type: Commission
 
 # GAEA Exhibition
 
-Gaea was an exhibition based on Artifical Intelligence held in New York in 2021. The curator and producer of this exhibition, Luisa Charles, contacted me to create a brand identity and posters for the exhibition.
+Gaea was an exhibition based on Artificial Intelligence held in New York in 2021. The curator and producer of this exhibition, Luisa Charles, contacted me to create a brand identity and posters for the exhibition.
 
 The posters were designed around a very CompArt punk aesthetic based on the early posters for Cybernetic Serendipity with an overload of text aside clean digital design.
 
-![](./images/GAEA/GAEA2.jpeg)![](./images/GAEA/GAEA3.jpeg)
+![](./images/GAEA/GAEA3.jpeg)
 
 
 <div class="lists">

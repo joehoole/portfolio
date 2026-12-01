@@ -1,6 +1,7 @@
 ---
 title: Emotional Art Mag
-date: 20-01-2019
+date: Jan 2019
+sort: '2019-01'
 slug: Emotional Art Mag
 type: Project
 ---
@@ -14,4 +15,4 @@ Was approached by my friend Chris Hayes, the editor of an exciting new art and c
 
 There's a lot I'd do differently as the years have gone by, however I love this project, the natural feeling of working alongside a group of 20 people that involved reading groups, discussions and a political polemic.
 
-![gif including the magazine Emotional Art Mag edition Tory Hate](./images/EmoMag/EmoMag2.gif)
+<video src="/media/EmoMag2.mp4" autoplay loop muted playsinline aria-label="gif including the magazine Emotional Art Mag edition Tory Hate"></video>

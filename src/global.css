@@ -176,3 +176,88 @@ body {
 	padding: 10em;
 }
 */
+
+/* ------------------------------------------------------------------
+   Type pass (Dec 2026). Everything below is scoped to #content, the
+   wrapper around each page, so the nav and landing page are unchanged.
+   ------------------------------------------------------------------ */
+#content {
+	--ink: #1d1a16;
+	--muted: #6b5e4c;
+	--rule: #e3cfa9;
+	--panel: #f2e2c4;
+	--link: #0477bf;
+	--indent: 10%;
+	--measure: 62ch;
+}
+
+#content h1 {
+	font-weight: 700; /* 800 was never loaded, so the browser faked it */
+	font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+	line-height: 1.05;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+	margin: 0 0 1.25rem;
+}
+
+#content h2 {
+	font-size: 1.625rem;
+	line-height: 1.2;
+	text-wrap: balance;
+	margin: 2.5rem 0 0.75rem;
+}
+
+#content p {
+	color: var(--ink);
+	font-weight: 400;
+	font-size: 1.0625rem;
+	line-height: 1.65;
+	white-space: normal;
+	text-align: left;
+	text-wrap: pretty;
+	max-width: var(--measure);
+	margin: 0 0 1.1em var(--indent);
+}
+
+#content p a {
+	color: var(--link);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+}
+
+#content img,
+#content video {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-width: 44rem;
+	margin: 2rem 0 2rem var(--indent);
+}
+
+#content p img {
+	margin-left: 0;
+}
+
+#content .lists {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+	max-width: 44rem;
+	margin: 2rem 0 2rem var(--indent);
+}
+
+#content .lists img,
+#content .lists video,
+#content .lists > div {
+	margin: 0;
+}
+
+@media (max-width: 768px) {
+	#content {
+		--indent: 0;
+	}
+	#content .lists {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
