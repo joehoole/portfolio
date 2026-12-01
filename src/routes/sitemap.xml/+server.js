@@ -27,8 +27,7 @@ export async function GET() {
 			const { metadata } = post;
 			return `
         <url>
-            <loc>${website}${metadata.slug}</loc>
-            <lastmod>${metadata.date}</lastmod>
+            <loc>${website}${encodeURI(metadata.slug)}</loc>
             <changefreq>monthly</changefreq>
         </url>
         `;

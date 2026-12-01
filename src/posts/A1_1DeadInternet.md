@@ -1,6 +1,7 @@
 ---
 title: Archive For A Dead Internet
-date: 12-11-2024
+date: Nov 2024
+sort: '2024-11'
 slug: dead-internet
 type: Project
 ---
@@ -16,4 +17,4 @@ Embedded within the abstraction are fragments of recognizable websites (includin
 The project emerged from a brief by researchers from Masters Curation at Central Saint Martins (in partnership with the Archive of Destruction) to explore entropy within digital archiving. Using 3D modeling and glitch aesthetics through TouchDesigner, we reimagined archived websites as unstable, deteriorating objects—their data dissolving into noise. The CRT’s analog distortion was used as a hauntological motif, showing the ghosts that lie in the machines around us.
 
 
-![The piece on video in studio](./images/DeadInternet/Dead_I.gif)
+<video src="/media/Dead_I.mp4" autoplay loop muted playsinline aria-label="The piece on video in studio"></video>

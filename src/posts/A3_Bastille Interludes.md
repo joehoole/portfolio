@@ -1,11 +1,12 @@
 ---
 title: Bastille Interludes
-date: 01-09-2021
+date: Sep 2021
+sort: '2021-09'
 slug: Bastille Interludes
 type: Commission
 ---
 
-<img src="./images/BastilleInterludes/bastille_interludes_02.gif" alt="Animated GIF created from video, various different animations created for the band Bastille">
+<video src="/media/bastille_interludes_02.mp4" autoplay loop muted playsinline aria-label="Animated GIF created from video, various different animations created for the band Bastille"></video>
 
 # Bastille Interludes
 
